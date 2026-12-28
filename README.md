@@ -1,21 +1,57 @@
 # HillySafe
 
-Responsive flash flood and landslide risk awareness prototype. The frontend uses HTML, CSS and vanilla JavaScript. The backend is a lightweight Java 21 HTTP server with demo API endpoints.
+A flash flood and landslide risk awareness prototype for hillside communities. The interface is HTML, CSS and JavaScript, and a small Java server provides demo API endpoints.
 
-## Run locally
+> **Demo only.** All readings are simulated. Do not use this project for emergency decisions.
 
-On Windows, double click `run.bat`. On Linux or macOS, run:
+## Requirements
+
+- Java (JDK) 21 or newer. Check with `java -version`.
+- A web browser.
+
+## Download
+
+Click **Code → Download ZIP** on this page and unzip it, or use Git:
 
 ```sh
-./run.sh
+git clone https://github.com/MoneshTechX/HillySafe.git
+cd HillySafe
 ```
 
-The server prints its address and listens on port `8080`. Open <http://localhost:8080> in a browser. Keep the run window open while using the website. Java 21 or newer is required. Set `PORT` to choose another port when launching from a terminal.
+## Run
 
-## Demo endpoints
+**Windows:** double-click `run.bat`.
 
-- `GET /api/status` reports that live sensors are not connected.
-- `GET /api/readings` returns simulated historical readings.
-- `POST /api/risk` accepts JSON with numeric `rainfall`, `soilMoisture` and `waterLevel` values (each from 0 to 100) and returns an explicitly unvalidated demonstration score.
+**Linux or macOS:** open a terminal in the project folder and run:
 
-The risk thresholds and readings are illustrative only. Do not use this project to make emergency decisions. Configure verified local emergency contacts, official sources and validated models before any real deployment.
+```sh
+bash run.sh
+```
+
+Then open <http://localhost:8080>. Keep the terminal window open while using the site. Press `Ctrl+C` to stop it.
+
+## Project structure
+
+```
+HillySafe/
+├── backend/
+│   └── HillySafeServer.java   Java server and demo API
+├── index.html                 Web page
+├── app.js                     Interface logic
+├── styles.css                 Styling
+├── run.bat                    Start on Windows
+└── run.sh                     Start on Linux or macOS
+```
+
+## Demo API
+
+| Endpoint | Description |
+| --- | --- |
+| `GET /api/status` | Reports that no live sensors are connected |
+| `GET /api/readings` | Returns simulated readings |
+| `POST /api/risk` | Takes `rainfall`, `soilMoisture` and `waterLevel` (0 to 100) and returns a demo score |
+
+## Troubleshooting
+
+- **`java` is not recognized:** install JDK 21 or newer, then open a new terminal.
+- **Port 8080 is in use:** set another port. Linux or macOS: `PORT=9090 bash run.sh`. Windows Command Prompt: `set PORT=9090` then `run.bat`.
